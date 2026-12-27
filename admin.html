@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founder Login | SOFTTECH CRM</title>
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <img
+        src="assets/images/softtech-logo.webp"
+        alt="SOFTTECH Logo"
+        class="logo"
+      >
+
+      <h1>SOFTTECH CRM</h1>
+
+      <p>Founder / Admin Login</p>
+
+      <form id="loginForm">
+
+        <label>Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+        >
+
+        <button type="submit" id="loginBtn">
+          Login to CRM
+        </button>
+
+        <p id="loginMessage"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("loginMessage");
+      const button = document.getElementById("loginBtn");
+
+      button.disabled = true;
+      button.textContent = "Logging in...";
+      message.textContent = "";
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) throw error;
+
+        message.style.color = "#16a34a";
+        message.textContent = "Login successful!";
+
+        window.location.href = "dashboard.html";
+
+      } catch (error) {
+
+        message.style.color = "#ff6b6b";
+        message.textContent = error.message;
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent = "Login to CRM";
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>

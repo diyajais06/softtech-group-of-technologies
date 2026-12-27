@@ -1,68 +1,121 @@
-/* ==========================================================================
-   SOFTTECH GROUP OF TECHNOLOGIES — Form Validation (Front-End Only)
-   NOTE: Connect these forms to a backend API or form service (e.g., Formspree,
-   Netlify Forms, Web3Forms) to receive and store real submissions.
-   ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const form = document.querySelector('form[data-validate="true"]');
 
-  document.querySelectorAll("form[data-validate='true']").forEach((form) => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let isValid = true;
+  if (!form) return;
 
-      // Clear previous errors
-      form.querySelectorAll(".form-error").forEach((el) => (el.textContent = ""));
-      const statusBox = form.querySelector(".form-status");
-      if (statusBox) statusBox.classList.remove("show");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-      // Required fields check
-      form.querySelectorAll("[required]").forEach((field) => {
-        const errorEl = field.parentElement.querySelector(".form-error");
-        const val = field.value.trim();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
 
-        if (!val) {
-          isValid = false;
-          if (errorEl) errorEl.textContent = "This field is required.";
-        } else if (field.type === "email" && !emailRegex.test(val)) {
-          isValid = false;
-          if (errorEl) errorEl.textContent = "Please enter a valid email address.";
-        } else if (field.type === "tel" && val.replace(/\D/g, "").length < 10) {
-          isValid = false;
-          if (errorEl) errorEl.textContent = "Please enter a valid phone number (min 10 digits).";
-        }
-      });
+    // Get Cloudflare Turnstile verification token
+    const captchaInput = form.querySelector(
+      'input[name="cf-turnstile-response"]'
+    );
 
-      if (isValid && statusBox) {
-        const endpoint = window.SOFTTECH_CONFIG && window.SOFTTECH_CONFIG.formEndpoint;
-        if (endpoint) {
-          const payload = Object.fromEntries(new FormData(form).entries());
-          fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
+    const captchaToken = captchaInput?.value?.trim();
+
+    if (!captchaToken) {
+      alert("Please complete the security verification first.");
+      return;
+    }
+
+    const name = document.getElementById("lead-name").value.trim();
+    const email = document.getElementById("lead-email").value.trim();
+    const phone = document.getElementById("lead-phone").value.trim();
+    const interest = document.getElementById("lead-interest").value;
+    const message = document.getElementById("lead-message").value.trim();
+
+    const status = form.querySelector(".form-status");
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    if (status) {
+      status.textContent = "Verifying security and saving your enquiry...";
+      status.style.color = "#2563eb";
+    }
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/functions/v1/save-enquiry`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            phone,
+            interest,
+            message,
+            captchaToken
           })
-            .then((res) => {
-              statusBox.classList.add("show");
-              statusBox.innerHTML = res.ok
-                ? "<strong>Submitted:</strong> Your inquiry has been sent to the configured form endpoint."
-                : "<strong>Submission Error:</strong> Could not reach the form endpoint. Please try again.";
-              if (res.ok) form.reset();
-            })
-            .catch(() => {
-              statusBox.classList.add("show");
-              statusBox.innerHTML = "<strong>Network Error:</strong> Unable to send form right now.";
-            });
-          return;
         }
-        statusBox.classList.add("show");
-        statusBox.innerHTML =
-          "<strong>Validation Passed (Demo Mode):</strong> Your form inputs look valid. " +
-          "Because this is a static front-end website, no data has been sent or stored. " +
-          "Connect this form to a backend server or a service like <strong>Netlify Forms / Formspree</strong> to receive submissions.";
-        form.reset();
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Enquiry could not be saved.");
       }
-    });
+
+      const whatsappMessage =
+`NEW WEBSITE ENQUIRY
+
+Company: SOFTTECH GROUP OF TECHNOLOGIES
+
+Customer Name: ${name}
+Email: ${email}
+Phone: ${phone}
+
+Interested In: ${interest}
+
+Message:
+${message}
+
+Source: Website Contact Form`;
+
+      const whatsappURL =
+        `https://wa.me/916387941067?text=${encodeURIComponent(whatsappMessage)}`;
+
+      if (status) {
+        status.textContent =
+          "Enquiry saved successfully! Opening WhatsApp...";
+        status.style.color = "#16a34a";
+      }
+
+      window.open(whatsappURL, "_blank");
+
+      form.reset();
+
+      if (window.turnstile) {
+        window.turnstile.reset();
+      }
+
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+
+      if (status) {
+        status.textContent =
+          "Enquiry failed. Please verify CAPTCHA again and retry.";
+        status.style.color = "#dc2626";
+      }
+
+      if (window.turnstile) {
+        window.turnstile.reset();
+      }
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Inquiry";
+    }
   });
 });

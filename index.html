@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home | SOFTTECH GROUP OF TECHNOLOGIES</title>
-  <meta name="description" content="SOFTTECH GROUP OF TECHNOLOGIES — Empowering Innovation. Building Digital Futures." />
-  <link rel="icon" type="image/jpeg" href="assets/images/softtech-logo.jpg" />
+  <meta name="description" content="SOFTTECH GROUP OF TECHNOLOGIES — 3D Corporate Website" />
+  <link rel="icon" type="image/jpeg" href="assets/images/softtech-logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -13,10 +13,19 @@
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
+
+  <div class="preloader-3d" id="preloader3d" aria-label="SOFTTECH Logo Intro">
+    <div class="preloader-ring">
+      <img src="assets/images/softtech-logo.webp" alt="SOFTTECH GROUP OF TECHNOLOGIES Logo" />
+    </div>
+    <div class="preloader-title">SOFTTECH GROUP OF TECHNOLOGIES</div>
+    <button class="preloader-skip" id="skipPreloader" type="button">Enter Site →</button>
+  </div>
+
   <header class="site-header">
     <div class="container nav-wrapper">
       <a href="index.html" class="brand-logo" aria-label="SOFTTECH GROUP OF TECHNOLOGIES Home">
-        <img src="assets/images/softtech-logo.jpg" alt="SOFTTECH GROUP OF TECHNOLOGIES Logo" />
+        <img src="assets/images/softtech-logo.webp" alt="SOFTTECH GROUP OF TECHNOLOGIES Logo" />
         <span>SOFTTECH<small>GROUP OF TECHNOLOGIES</small></span>
       </a>
       <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
@@ -46,15 +55,29 @@
   <main>
 
     <section class="hero">
-      <div class="container hero-content">
-        <span class="eyebrow">SOFTTECH GROUP OF TECHNOLOGIES</span>
-        <p class="hero-tagline">Empowering Innovation. Building Digital Futures.</p>
-        <h1>Building <span class="text-gradient">Intelligent Digital Solutions</span> for a Better Tomorrow.</h1>
-        <p class="lead">We deliver innovative software, AI, cloud and technology education solutions to empower businesses and individuals.</p>
-        <div class="hero-actions">
-          <a href="services.html" class="btn btn-primary">Explore Our Services</a>
-          <a href="contact.html" class="btn btn-outline">Contact Us</a>
-          <a href="women-mission.html" class="btn btn-cyan">Join Our Mission</a>
+      <div class="orb orb-blue"></div>
+      <div class="orb orb-cyan"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow motion-text-slow">SOFTTECH GROUP OF TECHNOLOGIES</span>
+          <p class="hero-tagline motion-text-slow">Empowering Innovation. Building Digital Futures.</p>
+          <h1 class="motion-text">Building <span class="text-gradient">Intelligent Digital Solutions</span> for a Better Tomorrow.</h1>
+          <p class="lead">We deliver innovative software, AI, cloud and technology education solutions to empower businesses and individuals.</p>
+          <div class="hero-actions">
+            <a href="services.html" class="btn btn-primary">Explore Our Services</a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            <a href="women-mission.html" class="btn btn-cyan">Join Our Mission</a>
+          </div>
+        </div>
+        <div class="stage-3d">
+          <div class="founder-photo-wrap" style="padding:3px;">
+            <img src="assets/images/founder-diya.webp" alt="Diya Jaiswal — Founder & CEO" style="aspect-ratio:4/4.3;" />
+          </div>
+          <div class="stage-metrics">
+            <div class="metric-pill"><strong>4</strong><span>Divisions</span></div>
+            <div class="metric-pill"><strong>B.Tech CSE</strong><span>Leadership</span></div>
+            <div class="metric-pill"><strong>Varanasi</strong><span>UP, India</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -63,95 +86,58 @@
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Our Ecosystem</span>
-          <h2>Four Core Business Divisions</h2>
-          <p>Integrated capabilities across software engineering, technology education, women empowerment, and cloud solutions.</p>
+          <h2 class="motion-text">Four Core Business Divisions</h2>
+          <p>3D interactive division cards across software engineering, IT training, women empowerment, and cloud solutions.</p>
         </div>
         <div class="grid-4">
-          <div class="card">
-            <div class="card-icon">💻</div>
-            <h3>SOFTTECH TECHNOLOGIES</h3>
-            <p>Custom software, web applications, AI development, business automation, and enterprise IT consulting.</p>
-            <a href="technologies.html" class="card-link">Explore Division →</a>
-          </div>
-          <div class="card">
-            <div class="card-icon">🎓</div>
-            <h3>SOFTTECH INSTITUTE</h3>
-            <p>Practical, project-based training in AI, Python, Full Stack Web Development, MERN Stack, and IT skills.</p>
-            <a href="institute.html" class="card-link">View Courses →</a>
-          </div>
-          <div class="card">
-            <div class="card-icon">🌟</div>
-            <h3>SOFTTECH WOMEN MISSION</h3>
-            <p>Empowering girls and women through technology, coding education, internships, and career guidance.</p>
-            <a href="women-mission.html" class="card-link">Join Mission →</a>
-          </div>
-          <div class="card">
-            <div class="card-icon">☁️</div>
-            <h3>SOFTTECH CLOUD &amp; SOLUTIONS</h3>
-            <p>Cloud consulting, migration support, CRM, and business automation across leading cloud platforms.</p>
-            <a href="cloud-solutions.html" class="card-link">Cloud Services →</a>
-          </div>
+          <div class="card"><div class="card-icon">💻</div><h3>SOFTTECH TECHNOLOGIES</h3><p>Custom software, web applications, AI development, business automation, and enterprise IT consulting.</p><a href="technologies.html" class="card-link">Explore Division →</a></div>
+          <div class="card"><div class="card-icon">🎓</div><h3>SOFTTECH INSTITUTE</h3><p>Practical, project-based training in AI, Python, Full Stack Web Development, MERN Stack, and IT skills.</p><a href="institute.html" class="card-link">View Courses →</a></div>
+          <div class="card"><div class="card-icon">🌟</div><h3>SOFTTECH WOMEN MISSION</h3><p>Empowering girls and women through technology, coding education, internships, and career guidance.</p><a href="women-mission.html" class="card-link">Join Mission →</a></div>
+          <div class="card"><div class="card-icon">☁️</div><h3>SOFTTECH CLOUD &amp; SOLUTIONS</h3><p>Cloud consulting, migration support, CRM, and business automation across leading cloud platforms.</p><a href="cloud-solutions.html" class="card-link">Cloud Services →</a></div>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container founder-grid">
+        <div class="founder-photo-wrap"><img src="assets/images/founder-diya.webp" alt="Diya Jaiswal — Founder & CEO" /></div>
         <div>
-          <div class="founder-photo-wrap">
-            <img src="assets/images/founder-diya.jpg" alt="Diya Jaiswal — Founder & CEO of SOFTTECH GROUP OF TECHNOLOGIES" />
-          </div>
-        </div>
-        <div>
-          <span class="eyebrow">Leadership</span>
-          <h2>Diya Jaiswal</h2>
-          <p style="color:var(--cyan-light); font-weight:600; margin-bottom:1rem;">Founder &amp; CEO · Varanasi, Uttar Pradesh, India</p>
-          <p>Leading SOFTTECH GROUP OF TECHNOLOGIES with a focused vision to build innovative digital solutions, strengthen technical education, and open meaningful technology pathways for girls and women.</p>
-          <div style="margin-top:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
-            <a href="founder.html" class="btn btn-primary">Read Founder Profile</a>
-            <a href="about.html" class="btn btn-outline">About SOFTTECH</a>
+          <span class="eyebrow">Founder &amp; CEO</span>
+          <h2 class="motion-text">Diya Jaiswal</h2>
+          <p style="color:var(--cyan-light); font-weight:600; margin-bottom:0.8rem;">Founder &amp; CEO · B.Tech (CSE) · Varanasi, Uttar Pradesh, India</p>
+          <p style="margin-bottom:1rem;">“Technology tabhi sacchi tarah safal hoti hai jab woh sirf machines ko nahi, balki logon ke sapno ko bhi aage badhaye. Varanasi se shuru hua SOFTTECH GROUP OF TECHNOLOGIES ka safar isi vishwas par hai ki har student, har business aur har beti ko modern tech, AI aur skills ka barabar haq mile.”</p>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="founder.html" class="btn btn-primary">Read Full Founder Profile</a>
+            <a href="contact.html" class="btn btn-outline">Connect on WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question">What services does SOFTTECH GROUP OF TECHNOLOGIES offer?<span>+</span></button>
-            <div class="faq-answer"><p>We operate across four divisions: custom software and AI development, IT and coding education, girls and women empowerment programs in tech, and cloud &amp; business solutions.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">Where is SOFTTECH located?<span>+</span></button>
-            <div class="faq-answer"><p>We are based in Varanasi, Uttar Pradesh, India.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">Are you officially certified partners of Google, AWS, Microsoft, or Zoho?<span>+</span></button>
-            <div class="faq-answer"><p>We present Google Cloud, AWS, Microsoft Cloud, and Zoho as supported technology platforms and service areas. We do not claim official partnership or certification unless formally confirmed.</p></div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question">How do I submit an inquiry or internship application?<span>+</span></button>
-            <div class="faq-answer"><p>You can use the validated forms on our Contact, Institute, or Women Mission pages. Note that live submission requires connecting a backend or form service such as Netlify Forms or Formspree.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+  
     <section class="section">
       <div class="container">
-        <div class="cta-banner">
-          <h2>Ready to Build Your Digital Future?</h2>
-          <p>Partner with SOFTTECH GROUP OF TECHNOLOGIES for software innovation, cloud transformation, or technology skill development.</p>
-          <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+        <div class="section-header">
+          <span class="eyebrow">One Group · Four Pathways</span>
+          <h2>One Digital Home for Clients, Learners &amp; Future Talent</h2>
+          <p>Explore the right pathway and connect with the SOFTTECH team.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="card-icon">🚀</div><h3>For Businesses</h3><p>Discuss custom software, websites, web applications, AI solutions and workflow automation.</p><a class="card-link" href="contact.html?interest=business">Discuss a Project →</a></article>
+          <article class="card"><div class="card-icon">🎓</div><h3>For Students</h3><p>Explore practical learning pathways in AI, Machine Learning, Python, MERN and Full Stack Development.</p><a class="card-link" href="institute.html">Explore Learning →</a></article>
+          <article class="card"><div class="card-icon">🌱</div><h3>For Women &amp; Applicants</h3><p>Connect with our women-in-tech mission for coding exposure, internship information and career guidance.</p><a class="card-link" href="women-mission.html">Explore the Mission →</a></article>
         </div>
       </div>
     </section>
-    
+    <section class="section section-alt">
+      <div class="container section-header">
+        <span class="eyebrow">Start a Conversation</span>
+        <h2>Have a project, course or internship question?</h2>
+        <p>Tell us what you are looking for. Our inquiry page is ready for a form endpoint when you choose a lead-management service.</p>
+        <a class="btn btn-primary" href="contact.html">Send an Inquiry</a>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -159,7 +145,7 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
-            <img src="assets/images/softtech-logo.jpg" alt="SOFTTECH Logo" />
+            <img src="assets/images/softtech-logo.webp" alt="SOFTTECH Logo" />
             <span>SOFTTECH<small>GROUP OF TECHNOLOGIES</small></span>
           </a>
           <p style="font-size:0.9rem; color:var(--slate-400);">Empowering Innovation. Building Digital Futures. Delivering software, AI, cloud, and technology education solutions from Varanasi, Uttar Pradesh, India.</p>
@@ -178,7 +164,6 @@
           <ul>
             <li><a href="about.html">About Us</a></li>
             <li><a href="founder.html">Founder &amp; CEO</a></li>
-            <li><a href="portfolio.html">Portfolio / Projects</a></li>
             <li><a href="careers.html">Careers</a></li>
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms &amp; Conditions</a></li>
@@ -187,25 +172,33 @@
         <div class="footer-col">
           <h4>Contact Details</h4>
           <ul>
-            <li style="color:var(--slate-400); font-size:0.9rem;">Varanasi, Uttar Pradesh, India</li>
-            <li data-config="email" style="color:var(--slate-400); font-size:0.9rem;">Email: [info@yourdomain.com]</li>
-            <li data-config="phone" style="color:var(--slate-400); font-size:0.9rem;">Phone: [+91-XXXXXXXXXX]</li>
+            <li style="color:var(--slate-400); font-size:0.9rem;">Office: Varanasi, Uttar Pradesh, India</li>
+            <li data-config="email" style="color:var(--slate-400); font-size:0.9rem;">Email: softtechnologiesvns06@gmail.com</li>
+            <li data-config="phone" style="color:var(--slate-400); font-size:0.9rem;">Phone: 6387941067</li>
             <li><a href="contact.html" class="text-gradient" style="font-weight:600;">Send an Inquiry →</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 SOFTTECH GROUP OF TECHNOLOGIES. All Rights Reserved.</span>
-        <span data-config="socials">Social: [LinkedIn] · [Instagram] · [YouTube] · [X]</span>
+        <span>Varanasi, Uttar Pradesh, India</span>
       </div>
     </div>
   </footer>
 
-  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="floating-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">💬</a>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  
+ <script src="js/site-config.js"></script>
+<script src="js/form-validation.js"></script>
 
-  <script src="js/site-config.js"></script>
-  <script src="js/script.js"></script>
-  <script src="js/form-validation.js"></script>
+<!-- Three.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- Main JavaScript -->
+<script src="js/script.js"></script>
+</body>
+</html>
+</body>
+</html>
+
 </body>
 </html>

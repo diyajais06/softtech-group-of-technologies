@@ -1,0 +1,96 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #102d58, #020817 65%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+}
+
+.login-card {
+  background: rgba(10, 25, 48, 0.92);
+  border: 1px solid rgba(0, 140, 255, 0.35);
+  border-radius: 22px;
+  padding: 38px 30px;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 100, 255, 0.15);
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+.login-card h1 {
+  font-size: 25px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: #9db3d1;
+  margin-bottom: 25px;
+}
+
+form {
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #dceaff;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #29466e;
+  background: #07162b;
+  color: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: #008cff;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #087cff, #00c6ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#loginMessage {
+  margin-top: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
