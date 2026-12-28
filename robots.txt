@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /dashboard.html
+Sitemap: https://softtech-group-of-technologies-dk23.netlify.app/sitemap.xml

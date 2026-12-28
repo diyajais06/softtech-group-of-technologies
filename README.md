@@ -1,31 +1,39 @@
-# SOFTTECH GROUP OF TECHNOLOGIES — Corporate Website
+# SOFTTECH GROUP OF TECHNOLOGIES — Full Source Project
 
-A responsive multi-page HTML/CSS/JavaScript website for the SOFTTECH ecosystem.
+## Folder contents
+- `index.html` — approved V5 homepage preview (images embedded in the page)
+- Other `.html` pages — services, founder, portfolio, contact, divisions, policies
+- `css/` — stylesheets including responsive and admin styles
+- `js/` — site scripts, Supabase client configuration, form handling and effects
+- `assets/images/` — logo and founder image assets
+- `admin.html`, `dashboard.html` — Founder CRM login and dashboard UI
+- `supabase/functions/save-enquiry/index.ts` — Edge Function source starter for saving public enquiries
+- `.env.example` — placeholders only; never put secret keys in frontend code
 
-## Included divisions
-- SOFTTECH TECHNOLOGIES — custom software, websites, web apps, AI and automation
-- SOFTTECH INSTITUTE — AI, ML, Python, MERN and Full Stack learning pathways
-- SOFTTECH WOMEN MISSION — coding, internship awareness and career guidance
-- SOFTTECH CLOUD & SOLUTIONS — Google Cloud, AWS, Microsoft and Zoho ecosystems
+## Open in VS Code
+1. Extract this ZIP.
+2. Open the `SOFTECH-GROUP-OF-TECHNOLOGIES` folder in VS Code.
+3. Install/enable the VS Code Live Server extension if needed.
+4. Right-click `index.html` → Open with Live Server.
 
-## Founder
-Diya Jaiswal — Founder & CEO, B.Tech (CSE), Varanasi, Uttar Pradesh, India.
+## Important homepage note
+The approved V5 homepage is a self-contained HTML preview, so its visual CSS/JS and embedded images are inside `index.html`. The separate `css/` and `js/` folders support the other website pages and CRM screens.
 
-## Run locally
-Open `index.html` in a browser, or serve this folder using any static web server.
+## Supabase / backend
+The production database and authentication are hosted in your existing Supabase project; they are not a local Node/Python server.
+- Browser code uses only the Supabase publishable key in `js/supabase-config.js`.
+- Never put `SUPABASE_SERVICE_ROLE_KEY` or `TURNSTILE_SECRET_KEY` in HTML/JS.
+- The Edge Function starter expects server-side secrets `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `TURNSTILE_SECRET_KEY`, and optional `ALLOWED_ORIGIN`.
+- It inserts into an `enquiries` table with `name,email,phone,interest,message,status`. Confirm this matches your existing table before deploying.
+- Existing hosted Edge Function, Supabase Auth users, database records, RLS policies and secrets remain in Supabase; a ZIP cannot export those hosted records/secrets.
+- Keep public signup disabled and keep Founder/Admin access protected by RLS.
 
-## Deploy to Netlify
-1. Upload this folder to a GitHub repository.
-2. Import the repository in Netlify.
-3. For this static HTML site, leave the build command empty and publish directory as the repository root (`.`).
-4. Pushes to the connected branch can trigger automatic deployments.
+## Before production
+1. Confirm the Supabase table column names and RLS.
+2. Confirm the Edge Function deployed in Supabase matches the live website.
+3. Confirm Turnstile allowed hostnames and function CORS origin.
+4. Test enquiry, WhatsApp handoff, Founder login and dashboard.
+5. Deploy the folder to Netlify only after testing.
 
-## Important before public launch
-- Replace `assets/images/founder-placeholder.svg` with the official founder photo.
-- Replace `assets/images/softtech-mark.svg` with the official SOFTTECH logo if available.
-- Add a real privacy policy and terms reviewed for your business.
-- The inquiry form currently validates in demo mode. It does not store or send leads until a secure endpoint is configured as `formEndpoint` in `js/site-config.js`.
-- The listed cloud platforms are ecosystem/service references only; no official partner status is claimed.
-
-## Contact
-softtechnologiesvns06@gmail.com | 6387941067 | Varanasi, Uttar Pradesh, India
+## Notes
+WhatsApp opens a pre-filled message; the visitor still presses Send. The ZIP does not contain private passwords, Supabase service-role keys, Turnstile secret keys, or hosted database contents.
